@@ -365,6 +365,8 @@ MonoBehaviour:
   _crouchSpeed: 8
   _jumpForce: 8
   _gravity: 20
+  scale: 0.5
+  temporary: 0
   _camAnim: {fileID: 525370214072441152}
   canMove: 0
   currentMoveSpeed: 0
