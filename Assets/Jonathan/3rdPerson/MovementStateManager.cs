@@ -13,6 +13,8 @@ public class MovementStateManager : MonoBehaviour
     [SerializeField] private float _jumpForce = 8.0f;
     [SerializeField] private float _gravity = 20.0f;
 
+    [SerializeField] private Transform lookAt;
+
     private CharacterController _characterController;
 
     private InputAction _moveInput;
@@ -105,8 +107,23 @@ public class MovementStateManager : MonoBehaviour
 
         }
 
-
+        RotationHandling(isMoving, isRunning, isCrouching);
         HandleMovement(moveVector);
+    }
+
+    private void RotationHandling(bool isMoving, bool isRunning, bool isCrouching)
+    {
+        if (isMoving && !isRunning)
+        {
+            var lookPos = lookAt.position - transform.position;
+            lookPos.y = 0;
+            var rotation = Quaternion.LookRotation(lookPos);
+            transform.rotation = Quaternion.Slerp(transform.rotation, rotation, Time.deltaTime * 2);
+        }
+        if (isRunning)
+        {
+
+        }
     }
 
     private void HandleMovement(Vector2 moveVector)
