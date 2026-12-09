@@ -142,4 +142,9 @@ public class MonsterBehavoir : MonoBehaviour
         //    transform.position = Vector3.MoveTowards(transform.position, target.position, step);
         //}
     }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        
+    }
 }
