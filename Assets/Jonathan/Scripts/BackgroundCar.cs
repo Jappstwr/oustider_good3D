@@ -11,6 +11,7 @@ public class BackgroundCar : MonoBehaviour
 
     [Header("Car Setting")]
     [SerializeField] public GameObject carPrefab;
+    [SerializeField] public GameObject playerPrefab;
 
     public float speed = 60f;
 
@@ -19,6 +20,8 @@ public class BackgroundCar : MonoBehaviour
 
     float waitTime;
     private Rigidbody rb;
+    float randomEvent; 
+    
 
     void Start()
     {
@@ -26,7 +29,7 @@ public class BackgroundCar : MonoBehaviour
     }
 
     void Update()
-    {
+    {   
         if (!carIsDriving)
         {
             waitTime -= Time.deltaTime;
@@ -54,13 +57,18 @@ public class BackgroundCar : MonoBehaviour
             return;
         }
 
+        randomEvent = Random.Range(1f, 100f); 
+
         currentWaypoint = 0;
 
-        currentcar = Instantiate(
-            carPrefab,
-            waypoints[0].transform.position,
-            Quaternion.identity
-        );
+        if (randomEvent >= 2)
+        {
+            currentcar = Instantiate(carPrefab, waypoints[0].transform.position, Quaternion.identity);
+        }
+        else
+        {
+            currentcar = Instantiate(playerPrefab, waypoints[0].transform.position, Quaternion.identity); 
+        }
 
         rb = currentcar.GetComponent<Rigidbody>();
 
