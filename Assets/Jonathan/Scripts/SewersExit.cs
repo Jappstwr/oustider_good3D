@@ -22,7 +22,7 @@ public class SewersExit : MonoBehaviour
         if (hitbox.CompareTag("Player"))
         {
             Debug.Log("Loading scene!");
-            SceneManager.LoadScene("Game");
+            SceneManager.LoadScene("AboveGround");
         }
     }
 }
