@@ -11,6 +11,8 @@ public class Pickupable : MonoBehaviour
     private float cooldown;
     private Transform item;
 
+    private float originalScale;
+
     InputAction _pickupAction; 
 
 

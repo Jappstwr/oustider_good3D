@@ -11,6 +11,7 @@ TagManager:
   - stone
   - grass
   - Register
+  - Cashier
   layers:
   - Default
   - TransparentFX
